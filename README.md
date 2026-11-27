@@ -176,7 +176,7 @@ RandomForestRegressor(
 | Tuned Random Forest | **4,751.60** |
 | Difference | **538.13 fewer minutes (10.2%)** |
 
-These figures come from the original project report. **They have not been reproduced here**, and the final model's use of `CUSTOMERS.AFFECTED` limits their interpretation as a real-time forecast. The evaluation should be rerun with strictly available-at-prediction-time variables before making an operational performance claim.
+These figures come from the original project report. **They have not been reproduced here.** The baseline notebook code drops missing values only from the baseline feature/target columns, while the final model drops missing values from a larger set of columns. Using the same random seed (`random_state=50`) therefore **does not make these the same test cases**, so the reported 10.2% difference is a descriptive comparison, not a controlled head-to-head estimate of improvement. In addition, the final model uses `CUSTOMERS.AFFECTED`, which may not be known at outage onset. A like-for-like, prediction-time-safe evaluation is needed before claiming operational performance gains.
 
 ## Performance across population groups
 
@@ -184,11 +184,13 @@ To examine whether errors differed across state-population groups, I compared RM
 
 | Group | RMSE |
 |---|---:|
-| Higher-population states | 5,298.49 minutes |
-| Lower-population states | 3,929.65 minutes |
-| Absolute difference | 1,368.84 minutes |
+| Higher-population states | 5,941.34 minutes |
+| Lower-population states | 3,039.46 minutes |
+| Absolute difference | 2,901.88 minutes |
 
 A permutation test for the group difference produced a **reported p-value of 0.212**. At α = 0.05, this is *insufficient evidence to reject equal error performance*; it does **not** establish that the model is fair or equally accurate across the groups.
+
+> The values in the table are taken from the executed output in the exported notebook (page 25). The written conclusion on pages 26–27 lists different group RMSE values; the executed output is used here, while the inconsistency should be checked against the original notebook.
 
 [View population-group evaluation chart file](assets/fairness.html)
 
@@ -213,7 +215,7 @@ This repository currently publishes the **written analysis and HTML chart export
 
 - [ ] **Resolve prediction-time leakage:** Remove `CUSTOMERS.AFFECTED` (and assess when `CAUSE.CATEGORY` becomes available), then refit and report the leakage-safe test RMSE.
 - [ ] **Publish the notebook or scripts:** Include the preprocessing, tests, model fitting, and evaluation code, with a `requirements.txt` or environment file.
-- [ ] **Document evaluation:** Show the train/test split, any preprocessing fit boundaries, random state, and cross-validation protocol.
+- [ ] **Document evaluation:** Compare baseline and final models on the same held-out events; document the train/test split, any preprocessing fit boundaries, random state, and cross-validation protocol.
 - [ ] **Make charts easy to preview:** Add PNG screenshots to the README or deploy the HTML charts as a browsable gallery.
 - [ ] **Test robustness:** Consider temporal or region-based validation and additional error metrics such as MAE.
 
