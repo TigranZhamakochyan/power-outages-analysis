@@ -202,19 +202,35 @@ A permutation test for the group difference produced a **reported p-value of 0.2
 
 ```text
 power-outages-analysis/
-├── README.md       # Project write-up, findings and model discussion
-├── assets/         # Exported HTML visualizations
-└── _config.yml     # Repository / site configuration
+├── README.md                        # Analysis, findings and limitations
+├── power_outages_analysis.ipynb      # Original analysis notebook, with portable dataset path
+├── us_power_outages_2000_2016.xlsx  # Source dataset
+├── requirements.txt                 # Python dependencies
+├── assets/                          # Previously exported interactive HTML charts
+└── _config.yml                      # Repository / site configuration
 ```
+
+### Run the analysis locally
+
+1. Clone this repository and open its folder.
+2. Use Python 3.10+ and install the dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+3. Open [`power_outages_analysis.ipynb`](power_outages_analysis.ipynb) using JupyterLab or VS Code and run the cells from top to bottom. The notebook reads [`us_power_outages_2000_2016.xlsx`](us_power_outages_2000_2016.xlsx) from the same folder.
+
+The notebook includes the **original saved outputs and reported results**; its local dataset path was updated and an unused course-specific import was disabled. Execution has **not** been independently rerun in this repository. The notebook writes Plotly HTML charts to the current working directory; earlier exported copies are in `assets/`.
 
 ### Reproducibility status
 
-This repository currently publishes the **written analysis and HTML chart exports**, but not the Python notebook/scripts used to produce the results. For full reproducibility, the original analysis notebook, dependency versions, data-loading instructions, and train/test split details should be added. See [Next steps](#next-steps).
+The dataset, analysis notebook, and dependency list are included. Re-running the analysis should be possible in a compatible Python environment, but a complete fresh-run verification and a prediction-time-safe model evaluation remain to be done. See [Next steps](#next-steps).
 
 ## Next steps
 
 - [ ] **Resolve prediction-time leakage:** Remove `CUSTOMERS.AFFECTED` (and assess when `CAUSE.CATEGORY` becomes available), then refit and report the leakage-safe test RMSE.
-- [ ] **Publish the notebook or scripts:** Include the preprocessing, tests, model fitting, and evaluation code, with a `requirements.txt` or environment file.
+- [x] **Publish the notebook and dataset:** Source analysis, input data, and a `requirements.txt` are now tracked in the repository.
 - [ ] **Document evaluation:** Compare baseline and final models on the same held-out events; document the train/test split, any preprocessing fit boundaries, random state, and cross-validation protocol.
 - [ ] **Make charts easy to preview:** Add PNG screenshots to the README or deploy the HTML charts as a browsable gallery.
 - [ ] **Test robustness:** Consider temporal or region-based validation and additional error metrics such as MAE.

@@ -1,0 +1,8 @@
+# Python 3.10+ recommended. Minimum versions reflect APIs used in the original notebook.
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.4
+plotly>=5.0
+openpyxl>=3.1
+tabulate>=0.9
+jupyterlab>=4.0
