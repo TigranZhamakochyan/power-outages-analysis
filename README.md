@@ -227,13 +227,9 @@ The notebook includes the **original saved outputs and reported results**; its l
 
 The dataset, analysis notebook, and dependency list are included. Re-running the analysis should be possible in a compatible Python environment, but a complete fresh-run verification and a prediction-time-safe model evaluation remain to be done. See [Next steps](#next-steps).
 
-## Next steps
+## Limitations and future work
 
-- [ ] **Resolve prediction-time leakage:** Remove `CUSTOMERS.AFFECTED` (and assess when `CAUSE.CATEGORY` becomes available), then refit and report the leakage-safe test RMSE.
-- [x] **Publish the notebook and dataset:** Source analysis, input data, and a `requirements.txt` are now tracked in the repository.
-- [ ] **Document evaluation:** Compare baseline and final models on the same held-out events; document the train/test split, any preprocessing fit boundaries, random state, and cross-validation protocol.
-- [ ] **Make charts easy to preview:** Add PNG screenshots to the README or deploy the HTML charts as a browsable gallery.
-- [ ] **Test robustness:** Consider temporal or region-based validation and additional error metrics such as MAE.
+The reported model results are from the original analysis and have not been independently rerun. The Random Forest uses `CUSTOMERS.AFFECTED`, which may be unavailable when an outage starts, and the baseline and final models were evaluated on differently filtered data. A stronger follow-up evaluation would use **the same held-out events** and **only information available at prediction time**. Additional temporal or regional validation could help assess generalization.
 
 ## Data credit and references
 
